@@ -1,12 +1,28 @@
-# Hello — CI/CD Sample Application
+<div align="center">
+  <h1>Hello</h1>
+  <p><strong>👋 Build, run and containerise a small Spring Boot service for a CI/CD exercise.</strong></p>
+  <p>
+    <a href="#run-locally">🚀 Run locally</a> ·
+    <a href="#build-a-container">🐳 Container</a> ·
+    <a href="#read-the-walkthrough">📖 Walkthrough</a> ·
+    <a href="https://github.com/Sunagatov/Hello/issues">🐛 Issues</a>
+  </p>
+  <p>
+    <a href="pom.xml"><img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-357A38?style=flat-square"></a>
+    <a href="Dockerfile"><img alt="Docker" src="https://img.shields.io/badge/Docker-245CA6?style=flat-square"></a>
+  </p>
+  <p>
+    <a href="https://buymeacoffee.com/lucky_1uck">
+      <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
+    </a>
+  </p>
+</div>
 
-A minimal Spring Boot service used to demonstrate a Java build and deployment pipeline.
+## ✅ Check the same endpoint twice
 
-<p>
-  <a href="https://buymeacoffee.com/lucky_1uck">
-    <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
-  </a>
-</p>
+Run the service locally first, then stop it before binding the container to the same port. In each case, request `http://localhost:8080/` and check for **Hello World!**.
+
+If the local request succeeds but the container request fails, check which JAR the [image build](Dockerfile) copies and which port Docker publishes. The [controller](src/main/java/com/zufarexplainedit/hello/HelloController.java) defines the response for both runs.
 
 ## What it does
 
