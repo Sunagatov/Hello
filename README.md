@@ -12,11 +12,29 @@
     <a href="Dockerfile"><img alt="Docker" src="https://img.shields.io/badge/Docker-245CA6?style=flat-square"></a>
   </p>
   <p>
+    <a href="https://github.com/Sunagatov/Hello/releases/latest"><img src="https://img.shields.io/github/v/release/Sunagatov/Hello?style=flat-square&amp;logo=github&amp;label=Release" alt="Latest release"></a>
+    <a href="https://github.com/users/Sunagatov/packages/container/package/hello"><img src="https://img.shields.io/badge/GHCR-Linux%20AMD64-2563A5?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Linux AMD64 container packages"></a>
+  </p>
+  <p>
     <a href="https://buymeacoffee.com/lucky_1uck">
       <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
     </a>
   </p>
 </div>
+
+<a name="release-files"></a>
+
+## 📦 Release downloads
+
+[Release notes and files](https://github.com/Sunagatov/Hello/releases/latest) · [Image digests](https://github.com/Sunagatov/Hello/releases/download/v2026.12.15/images.lock.json) · [SHA256SUMS](https://github.com/Sunagatov/Hello/releases/download/v2026.12.15/SHA256SUMS)
+
+[Linux AMD64 image](https://github.com/users/Sunagatov/packages/container/package/hello) · [Executable JAR](https://github.com/Sunagatov/Hello/releases/download/v2026.12.15/hello-2026.12.15.jar)
+
+```sh
+docker pull ghcr.io/sunagatov/hello:2026.12.15
+```
+
+Run `docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/sunagatov/hello:2026.12.15` and check `http://localhost:8080/` for `Hello World!`.
 
 ## ✅ Check the same endpoint twice
 
