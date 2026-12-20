@@ -1,15 +1,12 @@
-ARG HOME_APP=/opt/app
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /project
+COPY pom.xml ./
+COPY src ./src
+RUN mvn -B -ntp clean package
 
-FROM maven:3.8.3-openjdk-17 as maven_build
-ARG HOME_APP
-WORKDIR $HOME_APP
-ADD pom.xml .
-RUN mvn verify --fail-never
-ADD . .
-RUN mvn package
-
-FROM eclipse-temurin:17-jre-jammy
-ARG HOME_APP
-WORKDIR $HOME_APP
-COPY --from=maven_build $HOME_APP/target/hello-0.0.1-SNAPSHOT.jar .
-ENTRYPOINT ["java", "-jar", "hello-0.0.1-SNAPSHOT.jar" ]
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY --from=build /project/target/*.jar /app/app.jar
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
